@@ -266,9 +266,11 @@
       color: #9CA3AF;
       font-size: 13px;
       text-align: center;
-      padding: 16px;
+      overflow: hidden;
       flex-shrink: 0;
     }
+    .prod-card-img img { width: 100%; height: 100%; object-fit: cover; display: block }
+
     .prod-card-body {
       padding: 20px;
       display: flex;
@@ -488,7 +490,7 @@
       <div class="tab-panel active" data-tab="optical-grade">
         <div class="prod-grid">
           <a class="prod-card" href="light-guide-sheet.html">
-            <div class="prod-card-img">Light Guide Sheet (LGP) Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/light-guide-sheet/thumb.png" alt="PMMA Light Guide Plate (LGP)"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">PMMA Light Guide Plate (LGP)</div>
               <div class="prod-card-desc">Uniform panel illumination</div>
@@ -496,7 +498,7 @@
             </div>
           </a>
           <a class="prod-card" href="clear-pmma-sheet.html">
-            <div class="prod-card-img">Clear Acrylic Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/clear-pmma-sheet/thumb.png" alt="Clear PMMA Sheet"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">Clear PMMA Sheet</div>
               <div class="prod-card-desc">Glass-like clarity and durability</div>
@@ -504,7 +506,7 @@
             </div>
           </a>
           <a class="prod-card" href="coloured-pmma-sheet.html">
-            <div class="prod-card-img">Colored Acrylic Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/coloured-pmma-sheet/thumb.png" alt="Coloured PMMA Sheet"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">Coloured PMMA Sheet</div>
               <div class="prod-card-desc">Vibrant colors for creative applications</div>
@@ -512,7 +514,7 @@
             </div>
           </a>
           <a class="prod-card" href="frosted-pmma-sheet.html">
-            <div class="prod-card-img">Frosted Acrylic Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/frosted-pmma-sheet/thumb.png" alt="Frosted PMMA Sheet"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">Frosted PMMA Sheet</div>
               <div class="prod-card-desc">Soft light diffusion and glare reduction</div>
@@ -526,7 +528,7 @@
       <div class="tab-panel" data-tab="diffusion">
         <div class="prod-grid">
           <a class="prod-card" href="pmma-diffuser-sheet.html">
-            <div class="prod-card-img">Optical PMMA Diffuser Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/pmma-diffuser-sheet/thumb.png" alt="PMMA Diffuser Sheet"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">PMMA Diffuser Sheet</div>
               <div class="prod-card-desc">Uniform lighting with customizable haze</div>
@@ -534,7 +536,7 @@
             </div>
           </a>
           <a class="prod-card" href="prismatic-pmma-sheet.html">
-            <div class="prod-card-img">Prismatic Diffuser Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/prismatic-pmma-sheet/thumb.png" alt="Prismatic PMMA Sheet"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">Prismatic PMMA Sheet</div>
               <div class="prod-card-desc">Enhanced light control and efficiency</div>
@@ -542,7 +544,7 @@
             </div>
           </a>
           <a class="prod-card" href="opal-pmma-diffuser-sheet.html">
-            <div class="prod-card-img">Opal PMMA Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/opal-pmma-diffuser-sheet/thumb.png" alt="Opal PMMA Diffuser Sheet"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">Opal PMMA Diffuser Sheet</div>
               <div class="prod-card-desc">Smooth illumination without visible LEDs</div>
@@ -556,7 +558,7 @@
       <div class="tab-panel" data-tab="blue-light">
         <div class="prod-grid">
           <a class="prod-card" href="blue-light-reflective-pmma-sheet.html">
-            <div class="prod-card-img">Blue-Light Reflective Acrylic Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/blue-light-reflective-pmma-sheet/thumb.png" alt="Blue-Light Reflective PMMA Sheet (Blue Tint)"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">Blue-Light Reflective PMMA Sheet (Blue Tint)</div>
               <div class="prod-card-desc">Reflects blue light for protection</div>
@@ -564,7 +566,7 @@
             </div>
           </a>
           <a class="prod-card" href="blue-light-absorbing-pmma-sheet.html">
-            <div class="prod-card-img">Blue-Light Absorbing Acrylic Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/blue-light-absorbing-pmma-sheet/thumb.png" alt="Blue-Light Absorbing PMMA Sheet (Amber Tint)"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">Blue-Light Absorbing PMMA Sheet (Amber Tint)</div>
               <div class="prod-card-desc">High-clarity blue-light absorption</div>
@@ -578,7 +580,7 @@
       <div class="tab-panel" data-tab="pc">
         <div class="prod-grid">
           <a class="prod-card" href="polycarbonate-pc-sheet.html">
-            <div class="prod-card-img">Polycarbonate (PC) Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/polycarbonate-pc-sheet/thumb.png" alt="Polycarbonate (PC) Sheet"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">Polycarbonate (PC) Sheet</div>
               <div class="prod-card-desc">Tough, flexible and impact resistant</div>
@@ -592,7 +594,7 @@
       <div class="tab-panel" data-tab="ps">
         <div class="prod-grid">
           <a class="prod-card" href="polystyrene-ps-sheet.html">
-            <div class="prod-card-img">Polystyrene (PS) Sheet Placeholder</div>
+            <div class="prod-card-img"><img src="images/products/polystyrene-ps-sheet/thumb.png" alt="Polystyrene (PS) Sheet"></div>
             <div class="prod-card-body">
               <div class="prod-card-name">Polystyrene (PS) Sheet</div>
               <div class="prod-card-desc">Cost-effective diffuser for indoor lighting</div>
