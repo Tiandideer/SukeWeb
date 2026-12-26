@@ -5,11 +5,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>PMMA Diffuser Sheet — SUKE Acrylic</title>
+  <link rel="icon" href="favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --color-primary: #1B3A6B;
-      --color-accent: #D4A017;
+      --color-primary: #172B63;
+      --color-accent: #2563EB;
+      --color-accent-light: #A9D4EE;
       --color-bg: #FFFFFF;
       --color-muted-bg: #F5F6F8;
       --text-main: #2D2D2D;
@@ -51,26 +53,29 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 1000;
-      background: var(--color-primary);
-      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      background: rgba(18,33,80,.78);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      backdrop-filter: blur(16px) saturate(150%);
+      border-bottom: 1px solid rgba(255,255,255,.16);
+      transition: transform .35s ease, box-shadow .3s ease
     }
+    header.nav.nav-scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.18) }
+    header.nav.nav-hidden { transform: translateY(-100%) }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-height) }
-    .nav-inner .brand { display: flex; align-items: center; gap: 12px }
-    .logo-mark {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: var(--color-primary);
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-weight: 700; font-family: Inter;
-    }
-    .brand .title { font-weight: 700; color: #fff }
-    .brand .subtitle { font-style: italic; color: rgba(173,199,232,0.9); font-size: 12px; margin-top: 2px }
+    .brand { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none }
+    .brand-logo { height: 48px; width: auto; display: block }
+    .brand-logo.logo-scrolled { display: none }
+    header.nav.nav-scrolled .logo-top { display: none }
+    header.nav.nav-scrolled .logo-scrolled { display: block }
+    .brand .title { font-weight: 700; letter-spacing: .05em; color: #fff }
+    .brand .subtitle { font-style: italic; color: rgba(255,255,255,.7); font-size: 12px; margin-top: 1px }
     .nav-menu { display: flex; align-items: center; gap: 24px }
     .nav-menu a {
       color: #fff; text-decoration: none; font-size: 14px;
       letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s ease;
     }
-    .nav-menu a:hover { color: #D4A017 }
-    .nav-menu a.active { color: #D4A017; font-weight: 700 }
+    .nav-menu a:hover { color: var(--color-accent-light) }
+    .nav-menu a.active { color: var(--color-accent-light); font-weight: 700 }
     .nav-cta {
       background: var(--color-accent); color: #fff !important;
       border-radius: 8px; padding: 10px 24px; font-weight: 600;
@@ -85,8 +90,8 @@
       cursor: pointer; display: flex; align-items: center; gap: 4px;
       user-select: none; white-space: nowrap; transition: color 0.2s ease; text-decoration: none;
     }
-    .nav-dd-trigger.active { color: var(--color-accent); font-weight: 700 }
-    .nav-dropdown:hover .nav-dd-trigger { color: var(--color-accent) }
+    .nav-dd-trigger.active { color: var(--color-accent-light); font-weight: 700 }
+    .nav-dropdown:hover .nav-dd-trigger { color: var(--color-accent-light) }
     .dd-trigger-arrow { font-size: 20px; display: inline-block; line-height: 1; transition: transform 0.2s ease }
     .nav-dropdown:hover .dd-trigger-arrow { transform: rotate(180deg) }
     .dd-menu {
@@ -135,7 +140,7 @@
     }
     .breadcrumb-link {
       font-size: 14px;
-      color: #1B3A6B;
+      color: #172B63;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -146,7 +151,7 @@
     .product-h1 {
       font-size: 56px;
       font-weight: 700;
-      color: #1B3A6B;
+      color: #172B63;
       line-height: 1.1;
       margin-top: 14px;
     }
@@ -165,7 +170,7 @@
     .section-title {
       font-size: 26px;
       font-weight: 600;
-      color: #1B3A6B;
+      color: #172B63;
       margin-bottom: 24px;
     }
 
@@ -222,7 +227,7 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: rgba(27,58,107,0.55);
+      background: rgba(23,43,99,0.55);
       border: none;
       cursor: pointer;
       display: flex;
@@ -236,7 +241,7 @@
       z-index: 2;
       padding: 0;
     }
-    .gallery-arrow:hover { background: rgba(27,58,107,0.85) }
+    .gallery-arrow:hover { background: rgba(23,43,99,0.85) }
     .gallery-arrow.prev { left: 10px }
     .gallery-arrow.next { right: 10px }
     .gallery-container:hover .gallery-arrow { opacity: 1 }
@@ -257,7 +262,7 @@
       border: none;
       padding: 0;
     }
-    .gallery-dot.active { background: #D4A017 }
+    .gallery-dot.active { background: var(--color-accent) }
 
     /* ── Key Features ── */
     .features-grid {
@@ -270,7 +275,7 @@
       width: 20px;
       height: 20px;
       border-radius: 50%;
-      background: #1B3A6B;
+      background: #172B63;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -278,7 +283,7 @@
       margin-top: 2px;
     }
     .feature-check svg { width: 11px; height: 11px }
-    .feature-title { font-size: 16px; font-weight: 600; color: #1B3A6B; line-height: 1.4 }
+    .feature-title { font-size: 16px; font-weight: 600; color: #172B63; line-height: 1.4 }
     .feature-desc { font-size: 14px; font-weight: 400; color: #666666; line-height: 1.6; margin-top: 4px }
 
     /* ── Customisation Options ── */
@@ -301,11 +306,11 @@
       gap: 12px;
       margin-bottom: 10px;
     }
-    .custom-num { font-size: 28px; font-weight: 700; color: #1B3A6B; line-height: 1; flex-shrink: 0 }
+    .custom-num { font-size: 28px; font-weight: 700; color: #172B63; line-height: 1; flex-shrink: 0 }
     .custom-card-title {
       font-size: 16px;
       font-weight: 600;
-      color: #1B3A6B;
+      color: #172B63;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -344,14 +349,14 @@
     .app-card-label {
       font-size: 14px;
       font-weight: 500;
-      color: #1B3A6B;
+      color: #172B63;
       text-align: center;
       padding: 12px 8px;
     }
 
     /* ── Spec Table ── */
     .spec-table { width: 100%; border-collapse: collapse; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06) }
-    .spec-table thead tr { background: #1B3A6B }
+    .spec-table thead tr { background: #172B63 }
     .spec-table thead th {
       font-size: 15px; font-weight: 600; color: #fff;
       padding: 14px 20px; text-align: left;
@@ -364,7 +369,7 @@
 
     /* ── CTA section ── */
     .cta-section {
-      background: linear-gradient(180deg, #1B3A6B 0%, #4A6BA5 100%);
+      background: linear-gradient(180deg, #172B63 0%, #3A5BA8 100%);
       padding-top: 64px;
       padding-bottom: 64px;
       text-align: center;
@@ -433,19 +438,29 @@
     .prod-card:hover .prod-card-more { color: var(--color-accent) }
 
     /* ── Footer ── */
-    footer { background: var(--color-primary); color: #fff; padding: 60px 0 }
-    .footer-grid { display: flex; gap: 24px }
-    .footer-grid > div { flex: 1 }
-    .footer-line { height: 1px; background: rgba(255,255,255,0.15); margin: 20px 0 }
-    .social-btn {
-      width: 40px; height: 40px; border-radius: 50%;
-      border: 1px solid #fff;
-      display: inline-flex; align-items: center; justify-content: center;
-      color: #fff; background: transparent; cursor: pointer;
-      transition: background var(--transition), border-color var(--transition);
-    }
+    /* Footer: frosted glass panel over the factory photo */
+    footer.site-footer { position: relative; overflow: hidden; color: #fff; padding: 70px 0 40px;
+      background: linear-gradient(180deg,rgba(9,18,48,.82),rgba(9,18,48,.94)), url('factory.jpg') center/cover }
+    footer.site-footer .wrapper { position: relative; z-index: 1 }
+    .f-glass { background: rgba(255,255,255,.09); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 48px 48px 8px }
+    .f-grid { display: grid; grid-template-columns: 1.2fr 1fr 1.4fr; gap: 48px }
+    .f-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-accent-light); font-weight: 600; margin-bottom: 14px }
+    .f-col a, .f-col div { display: block; color: rgba(255,255,255,.82); font-size: 14px; line-height: 2; text-decoration: none; transition: color .2s ease }
+    .f-col a:hover { color: #fff }
+    .f-logo { height: 64px; width: auto; display: block; margin-bottom: 16px }
+    .f-about { font-size: 13px !important; color: rgba(255,255,255,.65) !important; line-height: 1.8 !important; max-width: 280px }
+    .f-addr { line-height: 1.8 !important }
+    .social-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); display: inline-flex !important; align-items: center; justify-content: center; color: #fff; font-size: 13px; margin-top: 12px; line-height: 1 !important; transition: var(--transition) }
     .social-btn:hover { background: var(--color-accent); border-color: var(--color-accent) }
-    .copyright { text-align: center; color: rgba(255,255,255,0.5); font-size: 12px; margin-top: 12px }
+    .f-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,.55); border-top: 1px solid rgba(255,255,255,.14); padding: 22px 0 26px; margin-top: 44px }
+    @media (max-width:1024px) { .f-grid { grid-template-columns: 1fr 1fr } }
+    @media (max-width:768px) {
+      .brand-logo { height: 40px }
+      .f-grid { grid-template-columns: 1fr }
+      .f-bottom { flex-direction: column; gap: 6px; align-items: flex-start }
+      .f-glass { padding: 32px 24px 4px }
+    }
 
     /* ── Responsive ── */
     @media (max-width: 768px) {
@@ -474,7 +489,6 @@
 
       .related-grid { grid-template-columns: 1fr }
 
-      .footer-grid { flex-direction: column }
     }
   </style>
 </head>
@@ -484,13 +498,14 @@
   <!-- ═══ NAVBAR ═══ -->
   <header class="nav" id="site-nav">
     <div class="wrapper nav-inner">
-      <div class="brand">
-        <div class="logo-mark">SK</div>
+      <a class="brand" href="index.html">
+        <img class="brand-logo logo-top" src="suke-logo-nav-white.png" alt="SUKE logo">
+        <img class="brand-logo logo-scrolled" src="suke-logo-nav.png" alt="" aria-hidden="true">
         <div>
           <div class="title">SUKE</div>
           <div class="subtitle">Acrylic Sheet Manufacturer</div>
         </div>
-      </div>
+      </a>
       <nav class="nav-menu">
         <a href="index.html">Home</a>
         <div class="nav-dropdown">
@@ -538,8 +553,8 @@
           </div>
         </div>
         <a href="about.html">About Us</a>
-        <a href="index.html#contact">Contact</a>
-        <a class="nav-cta" href="index.html#contact">Get a Quote</a>
+        <a href="about.html#contact">Contact</a>
+        <a class="nav-cta" href="about.html#contact">Get a Quote</a>
       </nav>
     </div>
   </header>
@@ -817,36 +832,28 @@
   </section>
 
   <!-- ═══ FOOTER ═══ -->
-  <footer>
+  <footer class="site-footer">
     <div class="wrapper">
-      <div class="footer-grid">
-        <div>
-          <div style="display:flex;align-items:center;gap:12px">
-            <div class="logo-mark">SK</div>
-            <div>
-              <div style="font-weight:700">SUKE</div>
-              <div style="font-style:italic;color:rgba(173,199,232,0.9);font-size:12px">Acrylic Sheet Manufacturer</div>
-            </div>
+      <div class="f-glass">
+        <div class="f-grid">
+          <div class="f-col">
+            <img class="f-logo" src="suke-logo-nav-white.png" alt="SUKE logo">
+            <div class="f-about">Nanjing Suke Photoelectric Technology Co., Ltd. Extruded PMMA, PC and PS sheets.</div>
+          </div>
+          <div class="f-col">
+            <div class="f-label">Contact</div>
+            <a href="mailto:sales@suke-acrylic.com">sales@suke-acrylic.com</a>
+            <a href="tel:+610411984116">+61 0411984116</a>
+            <a href="tel:+8615365087585">+86 15365087585</a>
+          </div>
+          <div class="f-col">
+            <div class="f-label">Factory Address</div>
+            <div class="f-addr">No. 8 Jielin Road, Huatang Community, Lulang Town, Jiangning District, Nanjing, Jiangsu Province, China</div>
+            <a class="social-btn" href="#" aria-label="LinkedIn">in</a>
           </div>
         </div>
-        <div>
-          <div style="letter-spacing:0.15em;font-size:12px">EMAIL</div>
-          <div style="opacity:0.8;margin-top:8px">sales@suke-acrylic.com</div>
-          <div style="height:12px"></div>
-          <div style="letter-spacing:0.15em;font-size:12px">PHONE</div>
-          <div style="margin-top:8px">+61 0411984116<br />+86 15365087585</div>
-        </div>
-        <div>
-          <div style="letter-spacing:0.05em;font-size:12px">FACTORY ADDRESS</div>
-          <div style="margin-top:8px">No. 8 Jielin Road, Huatang Community, Lulang Town, Jiangning District, Nanjing, Jiangsu Province, China</div>
-        </div>
-        <div>
-          <div style="letter-spacing:0.05em;font-size:12px">FOLLOW US</div>
-          <div style="margin-top:12px"><button class="social-btn">in</button></div>
-        </div>
+        <div class="f-bottom"><span>© 2026 SUKE Acrylic. All Rights Reserved.</span><span>Designed by Didi</span></div>
       </div>
-      <div class="footer-line"></div>
-      <div class="copyright">© 2025 SUKE Acrylic. All Rights Reserved. Designed by Didi</div>
     </div>
   </footer>
 
@@ -920,5 +927,27 @@
     })();
   </script>
 
+  <script>
+  // Nav: translucent at top, darker once scrolled, hides on scroll down, returns on scroll up
+  (function () {
+    var nav = document.getElementById('site-nav');
+    if (!nav) return;
+    var lastY = window.pageYOffset, ticking = false, hovering = false;
+    nav.addEventListener('mouseenter', function () { hovering = true; nav.classList.remove('nav-hidden'); });
+    nav.addEventListener('mouseleave', function () { hovering = false; });
+    function update() {
+      var y = window.pageYOffset, dy = y - lastY;
+      nav.classList.toggle('nav-scrolled', y > 40);
+      if (y <= 80 || hovering) nav.classList.remove('nav-hidden');
+      else if (dy > 8) { nav.classList.add('nav-hidden'); lastY = y; }
+      else if (dy < -8) { nav.classList.remove('nav-hidden'); lastY = y; }
+      if (y <= 80) lastY = y;
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  })();
+  </script>
 </body>
 </html>

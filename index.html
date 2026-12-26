@@ -5,13 +5,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>SUKE Acrylic — Precision PMMA Acrylic Sheet Manufacturer</title>
+  <link rel="icon" href="favicon.png">
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* Global variables */
     :root {
-      --color-primary: #1B3A6B;
-      --color-accent: #D4A017;
+      --color-primary: #172B63;
+      --color-accent: #2563EB;
+      --color-accent-light: #A9D4EE;
       --color-bg: #FFFFFF;
       --color-muted-bg: #F5F6F8;
       --text-main: #2D2D2D;
@@ -64,14 +66,16 @@
     /* Navbar */
     header.nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 1000;
-      display: block;
-      background: var(--color-primary);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+      background: rgba(18,33,80,.78);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      backdrop-filter: blur(16px) saturate(150%);
+      border-bottom: 1px solid rgba(255,255,255,.16);
+      transition: transform .35s ease, box-shadow .3s ease
     }
+    header.nav.nav-scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.18) }
+    header.nav.nav-hidden { transform: translateY(-100%) }
 
     .nav-inner {
       display: flex;
@@ -80,36 +84,15 @@
       height: 80px
     }
 
-    .nav-inner .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px
-    }
+    .brand { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none }
+    .brand-logo { height: 48px; width: auto; display: block }
+    .brand-logo.logo-scrolled { display: none }
+    header.nav.nav-scrolled .logo-top { display: none }
+    header.nav.nav-scrolled .logo-scrolled { display: block }
 
-    .logo-mark {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--color-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 700;
-      font-family: Inter
-    }
+    .brand .title { font-weight: 700; letter-spacing: .05em; color: #fff }
 
-    .brand .title {
-      font-weight: 700;
-      color: #fff
-    }
-
-    .brand .subtitle {
-      font-style: italic;
-      color: rgba(173, 199, 232, 0.9);
-      font-size: 12px;
-      margin-top: 2px
-    }
+    .brand .subtitle { font-style: italic; color: rgba(255,255,255,.7); font-size: 12px; margin-top: 1px }
 
     .nav-menu {
       display: flex;
@@ -127,11 +110,11 @@
     }
 
     .nav-menu a:hover {
-      color: #D4A017;
+      color: var(--color-accent-light);
     }
 
     .nav-menu a.active {
-      color: #D4A017;
+      color: var(--color-accent-light);
       font-weight: 700;
     }
 
@@ -173,7 +156,7 @@
     }
 
     .nav-dropdown:hover .nav-dd-trigger {
-      color: var(--color-accent);
+      color: var(--color-accent-light);
     }
 
     .dd-trigger-arrow {
@@ -320,7 +303,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(27, 58, 107, 0.85) 0%, rgba(27, 58, 107, 0.2) 60%);
+      background: linear-gradient(90deg, rgba(23,43,99, 0.85) 0%, rgba(23,43,99, 0.2) 60%);
       z-index: 1
     }
 
@@ -342,7 +325,7 @@
     }
 
     .hero .subtitle {
-      color: var(--color-accent);
+      color: var(--color-accent-light);
       font-size: 24px;
       margin-top: 16px
     }
@@ -535,6 +518,14 @@
       color: #9CA3AF
     }
 
+    .info-card .img img,
+    .support-item .img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
+
     .info-card .body {
       padding: 20px
     }
@@ -564,6 +555,7 @@
       height: 220px;
       background: #E5E7EB;
       border-radius: 12px;
+      overflow: hidden;
       flex-shrink: 0
     }
 
@@ -611,50 +603,28 @@
     }
 
     /* Footer */
-    footer {
-      background: var(--color-primary);
-      color: #fff;
-      padding: 60px 0
-    }
-
-    .footer-grid {
-      display: flex;
-      gap: 24px
-    }
-
-    .footer-grid>div {
-      flex: 1
-    }
-
-    .footer-line {
-      height: 1px;
-      background: rgba(255, 255, 255, 0.15);
-      margin: 20px 0
-    }
-
-    .social-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      background: transparent;
-      transition: background var(--transition), border-color var(--transition)
-    }
-
-    .social-btn:hover {
-      background: var(--color-accent);
-      border-color: var(--color-accent)
-    }
-
-    .copyright {
-      text-align: center;
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 12px;
-      margin-top: 12px
+    /* Footer: frosted glass panel over the factory photo */
+    footer.site-footer { position: relative; overflow: hidden; color: #fff; padding: 70px 0 40px;
+      background: linear-gradient(180deg,rgba(9,18,48,.82),rgba(9,18,48,.94)), url('factory.jpg') center/cover }
+    footer.site-footer .wrapper { position: relative; z-index: 1 }
+    .f-glass { background: rgba(255,255,255,.09); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 48px 48px 8px }
+    .f-grid { display: grid; grid-template-columns: 1.2fr 1fr 1.4fr; gap: 48px }
+    .f-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--color-accent-light); font-weight: 600; margin-bottom: 14px }
+    .f-col a, .f-col div { display: block; color: rgba(255,255,255,.82); font-size: 14px; line-height: 2; text-decoration: none; transition: color .2s ease }
+    .f-col a:hover { color: #fff }
+    .f-logo { height: 64px; width: auto; display: block; margin-bottom: 16px }
+    .f-about { font-size: 13px !important; color: rgba(255,255,255,.65) !important; line-height: 1.8 !important; max-width: 280px }
+    .f-addr { line-height: 1.8 !important }
+    .social-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); display: inline-flex !important; align-items: center; justify-content: center; color: #fff; font-size: 13px; margin-top: 12px; line-height: 1 !important; transition: var(--transition) }
+    .social-btn:hover { background: var(--color-accent); border-color: var(--color-accent) }
+    .f-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,.55); border-top: 1px solid rgba(255,255,255,.14); padding: 22px 0 26px; margin-top: 44px }
+    @media (max-width:1024px) { .f-grid { grid-template-columns: 1fr 1fr } }
+    @media (max-width:768px) {
+      .brand-logo { height: 40px }
+      .f-grid { grid-template-columns: 1fr }
+      .f-bottom { flex-direction: column; gap: 6px; align-items: flex-start }
+      .f-glass { padding: 32px 24px 4px }
     }
 
     /* Responsive rules */
@@ -732,13 +702,14 @@
   <!-- ═══ NAVBAR ═══ -->
   <header class="nav" id="site-nav">
     <div class="wrapper nav-inner">
-      <div class="brand">
-        <div class="logo-mark">SK</div>
+      <a class="brand" href="index.html">
+        <img class="brand-logo logo-top" src="suke-logo-nav-white.png" alt="SUKE logo">
+        <img class="brand-logo logo-scrolled" src="suke-logo-nav.png" alt="" aria-hidden="true">
         <div>
           <div class="title">SUKE</div>
           <div class="subtitle">Acrylic Sheet Manufacturer</div>
         </div>
-      </div>
+      </a>
       <nav class="nav-menu">
         <a href="#" class="active">Home</a>
         <div class="nav-dropdown">
@@ -786,8 +757,8 @@
           </div>
         </div>
         <a href="about.html">About Us</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="#contact">Get a Quote</a>
+        <a href="about.html#contact">Contact</a>
+        <a class="nav-cta" href="about.html#contact">Get a Quote</a>
       </nav>
     </div>
   </header>
@@ -917,7 +888,7 @@
       <a href="about.html" class="view-all" style="background:var(--color-primary);margin-top:24px">About SUKE →</a>
       <div class="cards-3">
         <div class="info-card">
-          <div class="img">Stable Manufacturing &amp; Quality Control — image</div>
+          <div class="img"><img src="images/home/01-manufacturing-line.png" alt="Acrylic sheet production line in the SUKE factory" loading="lazy" style="object-position:50% 55%"></div>
           <div class="body">
             <h3>Stable Manufacturing &amp; Strict Quality Control</h3>
             <p>Structured production control and batch-based inspection ensure stable thickness tolerance and consistent
@@ -925,7 +896,7 @@
           </div>
         </div>
         <div class="info-card">
-          <div class="img">Custom OEM Capability — image</div>
+          <div class="img"><img src="images/home/02-oem-technical-support.png" alt="Digital calliper measuring the thickness of a clear acrylic sheet" loading="lazy" style="object-position:50% 45%"></div>
           <div class="body">
             <h3>Custom OEM Capability &amp; Technical Support</h3>
             <p>Experienced in supporting industrial and lighting applications, aligning specifications and performance
@@ -933,7 +904,7 @@
           </div>
         </div>
         <div class="info-card">
-          <div class="img">Global Export — image</div>
+          <div class="img"><img src="images/home/03-global-export-port.png" alt="Container port used for global export shipments" loading="lazy"></div>
           <div class="body">
             <h3>Reliable Production &amp; Global Export Experience</h3>
             <p>Long-term export experience in North America, France, Spain and Japan, with established practices in
@@ -958,12 +929,12 @@
             <p>With a monthly output of approximately 240 tons. We support sheet widths up to 1320mm and standard
               thicknesses from 1–12mm, ensuring reliable supply for bulk demand.</p>
           </div>
-          <div class="img">Image placeholder</div>
+          <div class="img"><img src="images/home/04-monthly-capacity-warehouse.png" alt="Warehouse with stacked acrylic sheets on pallets" loading="lazy" style="object-position:50% 60%"></div>
         </div>
 
         <div class="support-item">
           <div class="num-mark">02</div>
-          <div class="img">Image placeholder</div>
+          <div class="img"><img src="images/home/05-standard-specs-customisation.png" alt="Coloured acrylic sheets in a range of custom colours" loading="lazy" style="object-position:50% 50%"></div>
           <div class="content">
             <h3>Standard Specifications &amp; Flexible Customization</h3>
             <p>Our standard sheet size is 1200×2440mm. Custom sizes and colored sheets are available upon request.
@@ -978,12 +949,12 @@
             <p>Typical lead time ranges from 12–20 days depending on specification and volume. Structured production
               scheduling ensures stable and predictable delivery.</p>
           </div>
-          <div class="img">Image placeholder</div>
+          <div class="img"><img src="images/home/06-lead-time-planning.png" alt="Production scheduling screens overlooking the factory floor" loading="lazy" style="object-position:50% 40%"></div>
         </div>
 
         <div class="support-item">
           <div class="num-mark">04</div>
-          <div class="img">Image placeholder</div>
+          <div class="img"><img src="images/home/07-container-loading-logistics.png" alt="Loading acrylic sheets into a shipping container" loading="lazy"></div>
           <div class="content">
             <h3>Full-Container Export &amp; Logistics Support</h3>
             <p>We regularly handle full-container shipments. Professional packaging, secure loading methods and complete
@@ -998,7 +969,7 @@
             <p>Samples are available for performance verification before bulk production. Optimized pricing structures
               are offered for full-container orders and long-term supply agreements.</p>
           </div>
-          <div class="img">Image placeholder</div>
+          <div class="img"><img src="images/home/08-sample-support.png" alt="Acrylic sample blocks in assorted colours" loading="lazy" style="object-position:50% 50%"></div>
         </div>
       </div>
     </div>
@@ -1060,37 +1031,28 @@
   </section>
 
   <!-- ═══ FOOTER ═══ -->
-  <footer>
+  <footer class="site-footer">
     <div class="wrapper">
-      <div class="footer-grid">
-        <div>
-          <div style="display:flex;align-items:center;gap:12px">
-            <div class="logo-mark">SK</div>
-            <div>
-              <div style="font-weight:700">SUKE</div>
-              <div style="font-style:italic;color:rgba(173,199,232,0.9);font-size:12px">Acrylic Sheet Manufacturer</div>
-            </div>
+      <div class="f-glass">
+        <div class="f-grid">
+          <div class="f-col">
+            <img class="f-logo" src="suke-logo-nav-white.png" alt="SUKE logo">
+            <div class="f-about">Nanjing Suke Photoelectric Technology Co., Ltd. Extruded PMMA, PC and PS sheets.</div>
+          </div>
+          <div class="f-col">
+            <div class="f-label">Contact</div>
+            <a href="mailto:sales@suke-acrylic.com">sales@suke-acrylic.com</a>
+            <a href="tel:+610411984116">+61 0411984116</a>
+            <a href="tel:+8615365087585">+86 15365087585</a>
+          </div>
+          <div class="f-col">
+            <div class="f-label">Factory Address</div>
+            <div class="f-addr">No. 8 Jielin Road, Huatang Community, Lulang Town, Jiangning District, Nanjing, Jiangsu Province, China</div>
+            <a class="social-btn" href="#" aria-label="LinkedIn">in</a>
           </div>
         </div>
-        <div>
-          <div style="letter-spacing:0.15em;font-size:12px">EMAIL</div>
-          <div style="opacity:0.8;margin-top:8px">sales@suke-acrylic.com</div>
-          <div style="height:12px"></div>
-          <div style="letter-spacing:0.15em;font-size:12px">PHONE</div>
-          <div style="margin-top:8px">+61 0411984116<br />+86 15365087585</div>
-        </div>
-        <div>
-          <div style="letter-spacing:0.05em;font-size:12px">FACTORY ADDRESS</div>
-          <div style="margin-top:8px">No. 8 Jielin Road, Huatang Community, Lulang Town, Jiangning District, Nanjing,
-            Jiangsu Province, China</div>
-        </div>
-        <div>
-          <div style="letter-spacing:0.05em;font-size:12px">FOLLOW US</div>
-          <div style="margin-top:12px"><button class="social-btn">in</button></div>
-        </div>
+        <div class="f-bottom"><span>© 2026 SUKE Acrylic. All Rights Reserved.</span><span>Designed by Didi</span></div>
       </div>
-      <div class="footer-line"></div>
-      <div class="copyright">© 2025 SUKE Acrylic. All Rights Reserved. Designed by Didi</div>
     </div>
   </footer>
 
@@ -1184,6 +1146,28 @@
       });
     })();
 
+  </script>
+  <script>
+  // Nav: translucent at top, darker once scrolled, hides on scroll down, returns on scroll up
+  (function () {
+    var nav = document.getElementById('site-nav');
+    if (!nav) return;
+    var lastY = window.pageYOffset, ticking = false, hovering = false;
+    nav.addEventListener('mouseenter', function () { hovering = true; nav.classList.remove('nav-hidden'); });
+    nav.addEventListener('mouseleave', function () { hovering = false; });
+    function update() {
+      var y = window.pageYOffset, dy = y - lastY;
+      nav.classList.toggle('nav-scrolled', y > 40);
+      if (y <= 80 || hovering) nav.classList.remove('nav-hidden');
+      else if (dy > 8) { nav.classList.add('nav-hidden'); lastY = y; }
+      else if (dy < -8) { nav.classList.remove('nav-hidden'); lastY = y; }
+      if (y <= 80) lastY = y;
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+  })();
   </script>
 </body>
 
